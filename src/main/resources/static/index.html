@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style Luna Azul | Clientes y citas</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <!-- Encabezado de la aplicación -->
+    <header class="encabezado">
+        <div class="marca">
+            <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="22" fill="#e8eeff"/>
+                <path d="M30 10a15 15 0 1 0 8 26A13 13 0 0 1 30 10z" fill="#2f4fc4"/>
+            </svg>
+            <div>
+                <h1>Style Luna Azul</h1>
+                <p>Salón y spa · Gestión de clientes y citas</p>
+            </div>
+        </div>
+        <nav class="pestanas" aria-label="Módulos">
+            <button type="button" class="pestana activa" data-seccion="seccion-clientes">Clientes</button>
+            <button type="button" class="pestana" data-seccion="seccion-citas">Citas</button>
+        </nav>
+    </header>
+
+    <!-- Mensaje general de éxito o error -->
+    <div id="mensaje" class="mensaje oculto" role="status" aria-live="polite"></div>
+
+    <main>
+        <!-- ===================== MÓDULO CLIENTES ===================== -->
+        <section id="seccion-clientes" class="seccion">
+            <div class="tarjeta">
+                <h2 id="titulo-form-cliente">Registrar cliente</h2>
+                <form id="form-cliente" novalidate>
+                    <input type="hidden" id="cliente-id">
+                    <div class="rejilla">
+                        <label>Documento
+                            <input type="text" id="cliente-documento" name="documento" inputmode="numeric" placeholder="1098765432">
+                            <small class="error" data-campo="documento"></small>
+                        </label>
+                        <label>Nombre completo
+                            <input type="text" id="cliente-nombre" name="nombre" placeholder="Laura Gómez Pérez">
+                            <small class="error" data-campo="nombre"></small>
+                        </label>
+                        <label>Correo electrónico
+                            <input type="text" id="cliente-correo" name="correo" placeholder="nombre@correo.com">
+                            <small class="error" data-campo="correo"></small>
+                        </label>
+                        <label>Teléfono celular
+                            <input type="text" id="cliente-telefono" name="telefono" inputmode="numeric" placeholder="3104567890">
+                            <small class="error" data-campo="telefono"></small>
+                        </label>
+                        <label>Fecha de nacimiento
+                            <input type="date" id="cliente-fecha" name="fechaNacimiento">
+                            <small class="error" data-campo="fechaNacimiento"></small>
+                        </label>
+                        <label class="casilla">
+                            <input type="checkbox" id="cliente-activo" checked> Cliente activo
+                        </label>
+                    </div>
+                    <div class="acciones">
+                        <button type="submit" class="boton primario" id="btn-guardar-cliente">Guardar cliente</button>
+                        <button type="button" class="boton" id="btn-cancelar-cliente">Limpiar</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="tarjeta">
+                <div class="barra">
+                    <h2>Clientes registrados</h2>
+                    <form id="form-buscar-cliente" class="buscador">
+                        <input type="search" id="buscar-cliente" placeholder="Buscar por nombre o documento">
+                        <button type="submit" class="boton">Buscar</button>
+                    </form>
+                </div>
+                <div class="tabla-contenedor">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th><th>Documento</th><th>Nombre</th><th>Correo</th>
+                                <th>Teléfono</th><th>Nacimiento</th><th>Estado</th><th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-clientes"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== MÓDULO CITAS ===================== -->
+        <section id="seccion-citas" class="seccion oculto">
+            <div class="tarjeta">
+                <h2 id="titulo-form-cita">Agendar cita</h2>
+                <form id="form-cita" novalidate>
+                    <input type="hidden" id="cita-id">
+                    <div class="rejilla">
+                        <label>Cliente
+                            <select id="cita-cliente"></select>
+                            <small class="error" data-campo="clienteId"></small>
+                        </label>
+                        <label>Servicio
+                            <select id="cita-servicio"></select>
+                            <small class="error" data-campo="servicio"></small>
+                        </label>
+                        <label>Precio (COP)
+                            <input type="text" id="cita-precio" inputmode="numeric" placeholder="35000">
+                            <small class="error" data-campo="precio"></small>
+                        </label>
+                        <label>Fecha
+                            <input type="date" id="cita-fecha">
+                            <small class="error" data-campo="fecha"></small>
+                        </label>
+                        <label>Hora
+                            <input type="time" id="cita-hora">
+                            <small class="error" data-campo="hora"></small>
+                        </label>
+                        <label>Estado
+                            <select id="cita-estado">
+                                <option value="PENDIENTE">Pendiente</option>
+                                <option value="CONFIRMADA">Confirmada</option>
+                                <option value="CANCELADA">Cancelada</option>
+                                <option value="COMPLETADA">Completada</option>
+                            </select>
+                            <small class="error" data-campo="estado"></small>
+                        </label>
+                        <label class="ancho-completo">Observaciones <span id="contador-obs" class="contador">0/250</span>
+                            <textarea id="cita-observaciones" rows="2" placeholder="Indicaciones especiales (opcional)"></textarea>
+                            <small class="error" data-campo="observaciones"></small>
+                        </label>
+                    </div>
+                    <div class="acciones">
+                        <button type="submit" class="boton primario" id="btn-guardar-cita">Agendar cita</button>
+                        <button type="button" class="boton" id="btn-cancelar-cita">Limpiar</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="tarjeta">
+                <div class="barra">
+                    <h2>Citas agendadas</h2>
+                    <form id="form-filtrar-citas" class="buscador">
+                        <input type="date" id="filtro-fecha" aria-label="Filtrar por fecha">
+                        <select id="filtro-estado" aria-label="Filtrar por estado">
+                            <option value="">Todos los estados</option>
+                            <option value="PENDIENTE">Pendiente</option>
+                            <option value="CONFIRMADA">Confirmada</option>
+                            <option value="CANCELADA">Cancelada</option>
+                            <option value="COMPLETADA">Completada</option>
+                        </select>
+                        <select id="filtro-cliente" aria-label="Filtrar por cliente"></select>
+                        <button type="submit" class="boton">Filtrar</button>
+                        <button type="button" class="boton" id="btn-quitar-filtros">Quitar filtros</button>
+                    </form>
+                </div>
+                <div class="tabla-contenedor">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th><th>Fecha</th><th>Hora</th><th>Cliente</th><th>Servicio</th>
+                                <th>Precio</th><th>Estado</th><th>Observaciones</th><th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-citas"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie">Style Luna Azul · Evidencia GA7-220501096-AA3-EV02 · ADSO SENA</footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

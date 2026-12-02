@@ -1,0 +1,112 @@
+/* Estilos de la interfaz de Style Luna Azul */
+:root {
+    --azul-noche: #1b2550;
+    --azul: #2f4fc4;
+    --azul-claro: #e8eeff;
+    --fondo: #f4f6fb;
+    --texto: #1f2937;
+    --gris: #6b7280;
+    --borde: #d7dcea;
+    --verde: #0f7b4a;
+    --verde-claro: #e3f6ec;
+    --rojo: #b42318;
+    --rojo-claro: #fdecea;
+    --ambar: #a15c07;
+    --ambar-claro: #fef3e2;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+}
+
+.encabezado {
+    background: var(--azul-noche);
+    color: #fff;
+    padding: 16px 32px 0;
+}
+
+.marca { display: flex; align-items: center; gap: 14px; }
+.logo { width: 46px; height: 46px; }
+.marca h1 { margin: 0; font-size: 1.5rem; letter-spacing: .5px; }
+.marca p { margin: 2px 0 0; color: #c7d2fe; font-size: .9rem; }
+
+.pestanas { display: flex; gap: 4px; margin-top: 14px; }
+.pestana {
+    background: transparent; border: none; color: #c7d2fe;
+    padding: 10px 22px; font-size: 1rem; cursor: pointer;
+    border-radius: 8px 8px 0 0;
+}
+.pestana.activa { background: var(--fondo); color: var(--azul-noche); font-weight: 600; }
+
+main { max-width: 1200px; margin: 0 auto; padding: 24px 32px; }
+
+.tarjeta {
+    background: #fff; border: 1px solid var(--borde); border-radius: 12px;
+    padding: 20px 24px; margin-bottom: 22px;
+    box-shadow: 0 1px 3px rgba(27, 37, 80, .06);
+}
+.tarjeta h2 { margin: 0 0 16px; font-size: 1.15rem; color: var(--azul-noche); }
+
+.rejilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 20px; }
+.ancho-completo { grid-column: 1 / -1; }
+
+label { display: flex; flex-direction: column; font-size: .88rem; font-weight: 600; gap: 6px; }
+label.casilla { flex-direction: row; align-items: center; gap: 8px; margin-top: 24px; font-weight: 500; }
+
+input, select, textarea {
+    font: inherit; font-weight: 400; padding: 9px 11px;
+    border: 1px solid var(--borde); border-radius: 8px; background: #fff;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--azul-claro); border-color: var(--azul); }
+.invalido { border-color: var(--rojo); background: var(--rojo-claro); }
+
+.error { color: var(--rojo); font-weight: 500; font-size: .8rem; min-height: 1em; }
+.contador { color: var(--gris); font-weight: 400; font-size: .8rem; }
+
+.acciones { display: flex; gap: 10px; margin-top: 18px; }
+.boton {
+    font: inherit; padding: 9px 18px; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--borde); background: #fff; color: var(--azul-noche);
+}
+.boton:hover { background: var(--azul-claro); }
+.boton.primario { background: var(--azul); color: #fff; border-color: var(--azul); }
+.boton.primario:hover { background: #2541a8; }
+.boton.peligro { color: var(--rojo); border-color: #f3b7b0; }
+.boton.peligro:hover { background: var(--rojo-claro); }
+.boton.mini { padding: 5px 10px; font-size: .82rem; }
+
+.barra { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+.barra h2 { margin: 0; }
+.buscador { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.tabla-contenedor { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th { text-align: left; background: var(--azul-claro); color: var(--azul-noche); padding: 10px; white-space: nowrap; }
+td { padding: 9px 10px; border-bottom: 1px solid var(--borde); vertical-align: middle; }
+td.acciones-celda { white-space: nowrap; display: flex; gap: 6px; }
+.vacio { text-align: center; color: var(--gris); padding: 18px; }
+
+.etiqueta { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600; }
+.etiqueta.activo, .etiqueta.CONFIRMADA, .etiqueta.COMPLETADA { background: var(--verde-claro); color: var(--verde); }
+.etiqueta.inactivo, .etiqueta.CANCELADA { background: var(--rojo-claro); color: var(--rojo); }
+.etiqueta.PENDIENTE { background: var(--ambar-claro); color: var(--ambar); }
+
+.mensaje {
+    max-width: 1136px; margin: 18px auto 0; padding: 12px 16px; border-radius: 10px; font-weight: 500;
+}
+.mensaje.exito { background: var(--verde-claro); color: var(--verde); border: 1px solid #a7e3c4; }
+.mensaje.fallo { background: var(--rojo-claro); color: var(--rojo); border: 1px solid #f3b7b0; }
+
+.oculto { display: none !important; }
+
+.pie { text-align: center; color: var(--gris); font-size: .8rem; padding: 10px 0 24px; }
+
+@media (max-width: 860px) {
+    .rejilla { grid-template-columns: 1fr; }
+    main, .encabezado { padding-left: 16px; padding-right: 16px; }
+}
